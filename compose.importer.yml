@@ -1,0 +1,27 @@
+services:
+  postgres-legacy:
+    image: postgres:10
+    environment:
+      POSTGRES_PASSWORD: legacy-postgres-root
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready"]
+      interval: 5s
+      timeout: 2s
+      retries: 30
+    volumes:
+      - ./legacy-db-dump.sql:/docker-entrypoint-initdb.d/legacy-db-dump.sql:ro
+  django:
+    depends_on:
+      postgres:
+        condition: service_started
+      postgres-legacy:
+        condition: service_healthy
+    volumes:
+      - .:/app
+    environment:
+      RUN_IMPORTER: true
+      LEGACY_POSTGRES_HOST: postgres-legacy
+      LEGACY_POSTGRES_PORT: 5432
+      LEGACY_POSTGRES_DB: bskm
+      LEGACY_POSTGRES_USER: bskm
+      LEGACY_POSTGRES_PASSWORD: papageientaucher

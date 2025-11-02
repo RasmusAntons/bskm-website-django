@@ -1,0 +1,302 @@
+html {
+}
+
+body {
+    background-color: #FFFFFF;
+    box-sizing: border-box;
+    font-family: Arial,Helvetica,sans-serif;
+    margin: auto;
+    max-width: 1200px;
+    min-width: 510px;
+}
+
+ h1 {
+    color: #fafafa;
+    font-family: "Trebuchet MS",Helvetica,sans-serif;
+    font-size: 45px;
+    margin: 0;
+    padding-left: 20px;
+    padding-top: 10px;
+}
+
+ h2 {
+    color: #fafafa;
+    font-family: "Trebuchet MS",Helvetica,sans-serif;
+    font-size: 20px;
+    margin: 0;
+    padding-left: 20px;
+    padding-top: 3px;
+}
+
+.noselect {
+    -moz-user-select: none;
+}
+
+#top {
+	background: url("../img/logo.png") 2% no-repeat;
+	min-height: 100px;
+	padding: 15px 15px 30px 15px;
+	border: 1px solid rgb(15,46,75);	
+}
+
+#top h1, #top h2 {
+	color: rgb(15,46,75);
+	padding-left: 150px;
+}
+
+
+#header {
+    background-image: url("../img/headimg.jpg");
+    background-position: 0 40%;
+    background-repeat: no-repeat;
+    height: 220px;
+}
+#header h1 {
+    color: #fafafa;
+    font-family: "Trebuchet MS",Helvetica,sans-serif;
+    font-size: 45px;
+    margin: 0;
+    padding-left: 20px;
+    padding-top: 15px;
+	display: inline;
+}
+#header h2 {
+    color: #fafafa;
+    font-family: "Trebuchet MS",Helvetica,sans-serif;
+    font-size: 16px;
+    margin: 0;
+    padding-left: 20px;
+    padding-top: 3px;
+}
+#login {
+    float: right;
+    font-family: "Trebuchet MS",Helvetica,sans-serif;
+    font-size: 14px;
+    margin: 5px;
+}
+#login a {
+    color: #fafafa;
+    text-decoration: none;
+}
+nav {
+    background-color: rgb(15,46,75);
+    margin: 0px 0px 10px 0px;
+    /*padding: 0px 20px;*/
+}
+nav ul {
+    margin: 0;
+    padding: 0;
+}
+nav ul::after {
+    clear: both;
+    content: " ";
+    display: block;
+    font-size: 0;
+    height: 0;
+    visibility: hidden;
+}
+nav ul li {
+    /*background-color: grey;*/
+    float: left;
+    list-style: outside none none;
+    margin: 7px 8px;
+}
+nav ul li a {
+    /*background-color: lightgrey;*/
+    color: #ffffff;
+    cursor: pointer;
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    transition: background 0.3s ease-out 0s;
+}
+nav ul li a:active {
+	/*font-weight: bold;*/
+	text-decoration: underline;
+}
+
+
+/*
+nav ul li:hover a, nav ul li:hover  > ul li a {
+    background-color: #ffffff;
+	color: rgb(15,46,75);
+}
+*/
+
+nav ul li:hover > a {
+
+}
+nav ul li a:hover {
+	color: #FFFFFF;
+	text-decoration: underline;
+}
+nav ul li:hover > ul {
+    visibility: visible;
+}
+nav ul li ul {
+    display: block;
+    padding: 0;
+    position: absolute;
+    visibility: hidden;
+	background-color: #FFFFFF;
+}
+nav ul li ul li {
+    float: none;
+    margin: 0;
+}
+
+nav ul li ul li a {
+	color: rgb(15,46,75);
+}
+
+nav ul li ul li a:hover {
+    background-color: rgb(15,46,75);
+    color: #ffffff;
+}
+#content {
+    background-color: #FFFFFF;
+    /*min-height: 300px;*/
+    padding: 18px;
+	border: 1px solid rgb(15,46,75);
+}
+#content h1 {
+    margin: 0;
+}
+#content h2 {
+    color: rgb(15,46,75);
+    font-weight: normal;
+    padding-top: 15px;
+    padding-left: 0;
+    margin: 0;
+}
+#content h3 {
+    background: #ffffff none repeat scroll 0 0;
+	border-bottom: none;
+	color: rgb(15,46,75);
+	padding: 15px 0;
+	font-size: 36px;
+	font-weight: normal;
+	margin: 0;
+}
+
+#content h4 {
+	color: rgb(15,46,75);
+	font-size: 24px;
+	font-weight: normal;
+	padding-top: 25px;
+	margin: 0;
+}
+
+#content h5 {
+	color: rgb(15,46,75);
+	font-size: 18px;
+	font-weight: normal;
+	padding-top: 15px;
+	margin: 0;
+}
+
+#content pre {
+    margin: 0;
+}
+
+#mapframe {
+	width: 100%;
+	height: 80vh;
+}
+
+#footer {
+    /*background-color: rgba(15,46,75,0.05);*/
+    min-height: 180px;
+	color: #000000;
+	border: 1px solid rgb(15,46,75);
+	border-top: 15px solid rgb(15,46,75);
+	padding-top: 10px;
+	margin-top: 10px;
+}
+
+#footer ul#sponsor {
+	display: block;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+#footer ul#sponsor li {
+	width: 30%;
+	float: left;
+	display: inline-block;
+	padding: 0px;
+	text-align: center;
+}
+
+#footer ul#sponsor li:nth-child(2) {
+	width: 40%;
+}
+
+#footer ul {
+    padding: 0;
+}
+
+#ausrichter li {
+    width: 50% !important;
+}
+
+#rkn img{
+    max-width: 95%;
+    max-height: 75px;
+    width: auto;
+    height: auto;
+}
+
+#footer h3 {
+	margin: 5px 0px;
+	color: #000000;
+}
+
+/*
+#footer ul#sponsor li#veranstalter {
+	background: url(../img/veranstalter.png) no-repeat left center;
+}
+
+#footer ul#sponsor li#ausrichter {
+	background: url(../img/psv_logo.png) no-repeat left;
+}
+
+#footer ul#sponsor li#unterstuetzung {
+	background: url(../img/rkn_logo.jpg) no-repeat left;
+}
+*/
+
+.f_right {
+    float: right;
+}
+
+.completed {
+    color: green;
+    text-decoration: line-through;
+}
+
+#messages {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+}
+
+#messages .message {
+    margin: 5px;
+    padding: 5px;
+    width: 250px;
+    border: solid 1px black;
+}
+
+#messages .message.success {
+    background-color: limegreen;
+}
+
+#messages .message.error {
+    background-color: lightcoral;
+}
+
+#messages .message.warning {
+    background-color: orange;
+}

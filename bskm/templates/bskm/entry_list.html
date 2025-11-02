@@ -1,0 +1,44 @@
+{% extends 'bskm/base.html' %}{% load static %}
+
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/entry.css' %}">
+{% endblock %}
+
+{% block content %}
+    <h3>Meldeliste</h3>
+    <p>Anmeldungen insgesamt: {{ entry_count }}</p>
+    <ul id="toc">
+    {% for category_id, category in entry_categories.items %}
+        {% if category.entries %}
+            <li><a href="#{{ category_id }}">{{ category.label }}</a></li>
+        {% endif %}
+    {% endfor %}
+        <li><a href="#export">Exportieren</a></li>
+    </ul>
+
+    {% for category_id, category in entry_categories.items %}
+        {% if category.entries %}
+            <a id="{{ category_id }}"></a>
+            <h4>{{ category.label }}</h4>
+            <table>
+                <tr>
+                    <th>Nr.</th>
+                    <th>Nachname{{ category.trailing_n }}</th>
+                    <th>Vorname{{ category.trailing_n }}</th>
+                    <th>Verein</th>
+                </tr>
+                {% for entry in category.entries %}
+                    <tr>
+                        <td>{% if entry.number %}{{ entry.number }}{% endif %}</td>
+                        <td>{{ entry.last_names }}</td>
+                        <td>{{ entry.first_names }}</td>
+                        <td>{{ entry.club }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+    {% endfor %}
+
+    <a id="export"></a><h4>Exportieren</h4>
+    <h5><a href="{% url 'entry_export' %}">als csv</a></h5>
+{% endblock %}

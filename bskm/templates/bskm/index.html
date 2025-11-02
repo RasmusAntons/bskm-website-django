@@ -1,0 +1,17 @@
+{% extends 'bskm/base.html' %}{% load static %}
+
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/post.css' %}">
+{% endblock %}
+
+{% block content %}
+    <a id="news"></a>
+    {% for post in posts %}
+        {% include 'bskm/post.html' %}
+    {% endfor %}
+    <div id="pages">
+        {% for page in post_paginator.page_range %}
+            <a href="?page={{ page }}#news"{% if page == posts.number %} class="active"{% endif %}>{{ page }}</a>
+        {% endfor %}
+    </div>
+{% endblock %}

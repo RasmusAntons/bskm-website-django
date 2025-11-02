@@ -1,0 +1,11 @@
+<div class="post">
+    <div class="post_head">
+        <span class="post_title">{{ post.title }}</span>
+    </div>
+    <div class="post_content">
+        {{ post.render_content|safe }}
+        <p class="post_info">
+            von {{ post.author }} am {{ post.date_created }}
+        </p>
+    </div>
+</div>

@@ -1,0 +1,25 @@
+{% extends "account/base_entrance.html" %}
+{% load i18n static allauth account %}
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/form.css' %}">
+{% endblock %}
+{% block content %}
+    <h3>Einloggen</h3>
+    {% if not SOCIALACCOUNT_ONLY %}
+        {% setvar link %}
+            <a href="{{ signup_url }}">
+            {% endsetvar %}
+            {% setvar end_link %}
+            </a>
+        {% endsetvar %}
+        <a href="{% url 'account_signup' %}"><button id="register-button">{% trans "Sign Up" %}</button></a>
+        <form method="POST" action="{% url 'account_login' %}">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <input id="login-submit" type="submit" value="Login" />
+        </form>
+    {% endif %}
+    {% if SOCIALACCOUNT_ENABLED %}
+        {% include "socialaccount/snippets/login.html" with page_layout="entrance" %}
+    {% endif %}
+{% endblock content %}

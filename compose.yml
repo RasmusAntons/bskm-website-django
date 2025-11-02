@@ -1,0 +1,30 @@
+services:
+  nginx:
+    image: nginx:1.29-alpine
+    ports:
+      - "${HOST_PORT:-8000}:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./static:/var/www/bskm/static:ro
+      - ./media:/var/www/bskm/media:ro
+    depends_on:
+      - django
+  django:
+    build: .
+    depends_on:
+      - postgres
+    env_file:
+      - .env
+    volumes:
+      - ./static:/app/static
+      - ./media:/app/media
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB:-bskm}"
+      POSTGRES_USER: "${POSTGRES_USER:-bskm}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-bskm}"
+    volumes:
+      - ./data:/var/lib/postgresql/data
+  redis:
+    image: redis:8-alpine

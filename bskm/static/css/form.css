@@ -1,0 +1,86 @@
+form {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+form ul {
+    list-style: none;
+}
+
+form .errorlist li {
+    background-color: #FFD0C7;
+    padding: 5px;
+    max-width: 500px;
+}
+
+form p {
+    display: grid;
+    grid-template-columns: 200px 200px auto;
+    grid-gap: 5px;
+    margin: 2px;
+}
+
+form p .errors {
+    color: darkred;
+    margin: 0;
+}
+
+
+.helptext a {
+    font-size: 12px;
+    color: #0f2e4b;
+    text-decoration: none;
+}
+
+.helptext a:hover {
+    color: rgb(90, 133, 172);
+}
+
+button,
+input[type="submit"] {
+    width: 125px;
+    background-color: #0f2e4b;
+    color: #ffffff;
+    outline: 1px solid #000;
+    border: none;
+    border-radius: 0;
+    padding: 0.5rem 1rem;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, outline-color 0.18s ease;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    background-color: rgb(90, 133, 172);
+}
+
+input[type="text"], input[type="password"], [type="email"], [type="number"], select {
+    padding: 0.5rem 0.5rem;
+}
+
+#content {
+    display: block;
+    margin: 0 auto;
+}
+
+#register-button {
+    margin: 5px 0px 20px 0px;
+}
+
+#login-submit, #register-sumbit {
+    margin: 5px 0px 0px 0px;
+}
+
+#id_password_helptext {
+    padding-top: 10px;
+    display: inline-block;
+}
+
+#login-button {
+    margin-top: 15px;
+}
+
+form label {
+    padding-top: 7px;
+}

@@ -1,0 +1,15 @@
+{% extends 'bskm/base.html' %}{% load static %}
+
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/form.css' %}">
+{% endblock %}
+
+{% block content %}
+    <h3>Meldung L&ouml;schen</h3>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form }}
+        <input type="submit" value="L&ouml;schen" />
+    </form>
+    (*) Nur bei 2 Fahrern ausfüllen
+{% endblock %}

@@ -1,0 +1,55 @@
+#map {
+	position: relative;
+	width: 100%;
+	height: 80vh;
+}
+
+#updateIcon {
+	position: absolute;
+	z-index: 10;
+	right: 0;
+	height: 50px;
+	width: 50px;
+	background: url("/img/update.png");
+	background-size: 100%;
+	animation: bganim 1.5s linear 0s infinite;
+}
+
+@keyframes bganim {
+	from { transform:rotate(0deg); } to { transform:rotate(360deg); }
+}
+
+#map-canvas {
+	with: 100%;
+	height: 100%;
+}
+
+#bottomUI {
+	position: absolute;
+	bottom: 0px;
+}
+
+.onMapUI {
+	float: left;
+	margin-left: 5px;
+	margin-bottom: 5px;
+	background-color: lightgrey;
+	padding: 2px 5px 2px 4px;
+	border: solid thin grey;
+	cursor: pointer;
+	color: #333333;
+	font-family: Verdana, Geneva, sans-serif;
+	bottom: 5px;
+}
+
+.label {
+	background: rgba(211,211,211,.5);
+	padding: 1px;
+	font-size: 10px;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.infotext {
+	white-space: nowrap;
+}

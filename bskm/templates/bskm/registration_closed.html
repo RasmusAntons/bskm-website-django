@@ -1,0 +1,13 @@
+{% extends 'bskm/base.html' %}{% load static %}
+
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/entry.css' %}">
+{% endblock %}
+
+{% block content %}
+    {% if page_title %}
+        <h3>{{ page_title }}</h3>
+    {% endif %}
+    Die Anmeldung ist gesperrt.
+    Nachmeldungen und Änderungen bitte per Email an <a href="mailto:achim@overbeck-bs.de">achim@overbeck-bs.de</a>.
+{% endblock %}

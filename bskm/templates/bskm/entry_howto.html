@@ -1,0 +1,25 @@
+{% extends 'bskm/base.html' %}{% load static %}
+
+{% block head %}
+{% endblock %}
+
+{% block content %}
+    <h3>Anleitung Meldung</h3>
+    <p>
+        <span {% if user.is_authenticated %}class="completed"{% endif %}>
+            Zuerst musst du dich unter "neu" einloggen oder wenn du noch keinen Account hast dich neu registrieren.
+        </span>
+    </p>
+    <p>
+        Dann kannst du einzelne Starter anmelden.
+        Entweder nur dich selbst, oder aber auch andere, z.B. als Obmann eines Vereins.
+    </p>
+    <p>
+        Unter "Anmeldung/Meldungen verwalten" kannst du sehen, wen du alles angemeldet hast und bis eine Woche vorher
+        kannst du alle deine Meldungen auch noch ändern. Ab dem Sonntag vor dem Rennen um 23:59 Uhr ist deine Meldung dann
+        endgültig.
+    </p>
+    <p>
+        Die jeweils aktuelle Meldeliste wird bei Anmeldung/Meldeliste angezeigt.
+    </p>
+{% endblock %}

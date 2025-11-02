@@ -1,0 +1,25 @@
+{% extends "account/base_entrance.html" %}
+{% load i18n static allauth account %}
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/form.css' %}">
+{% endblock %}
+{% block content %}
+    <h3>Nutzerkonto erstellen</h3>
+    {% if not SOCIALACCOUNT_ONLY %}
+        <form method="POST" action="{% url 'account_signup' %}">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <input id="register-submit" type="submit" value="{% trans "Sign Up" %}" />
+        </form>
+    {% endif %}
+    {% if PASSKEY_SIGNUP_ENABLED %}
+        {% element hr %}
+        {% endelement %}
+        {% element button href=signup_by_passkey_url tags="prominent,signup,outline,primary" %}
+            {% trans "Sign up using a passkey" %}
+        {% endelement %}
+    {% endif %}
+    {% if SOCIALACCOUNT_ENABLED %}
+        {% include "socialaccount/snippets/login.html" with page_layout="entrance" %}
+    {% endif %}
+{% endblock content %}

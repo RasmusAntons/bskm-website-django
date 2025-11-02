@@ -1,0 +1,13 @@
+{% extends 'bskm/base.html' %}{% load static %}
+
+{% block head %}
+{% endblock %}
+
+{% block content %}
+    <h3>Ergebnislisten</h3>
+    <ul>
+    {% for result_list in result_lists %}
+        <li><a href="{{ result_list.results_list_file.url }}">{{ result_list }}</a></li>
+    {% endfor %}
+    </ul>
+{% endblock %}

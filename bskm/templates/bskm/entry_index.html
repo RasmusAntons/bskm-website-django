@@ -1,0 +1,35 @@
+{% extends 'bskm/base.html' %}{% load static %}
+
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/entry.css' %}">
+{% endblock %}
+
+{% block content %}
+    <h3>Meine Meldungen</h3>
+    <table>
+        <tr>
+            <th>Nr.</th>
+            <th>Verein</th>
+            <th>Bootsklasse</th>
+            <th>Vorname(n)</th>
+            <th>Nachname(n)</th>
+            <th>Geburtsjahr(e)</th>
+            <th></th>
+        </tr>
+        {% if entries %}
+            {% for entry in entries %}
+                <tr>
+                    <td>{% if entry.number %}{{ entry.number }}{% endif %}</td>
+                    <td>{{ entry.club }}</td>
+                    <td>{{ entry.entry_type_str }}</td>
+                    <td>{{ entry.first_names }}</td>
+                    <td>{{ entry.last_names }}</td>
+                    <td>{{ entry.years_of_birth }}</td>
+                    <td><a href="{% url 'entry_edit' entry.uuid %}"><button>bearbeiten</button></a><a href="{% url 'entry_delete' entry.uuid %}"><button>l&ouml;schen</button></a></td>
+                </tr>
+            {% endfor %}
+        {% else %}
+            <tr><td colspan="7">keine Meldungen</td></tr>
+        {% endif %}
+    </table>
+{% endblock %}

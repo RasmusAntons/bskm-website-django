@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'css/global.css' %}">
+    <link href="{% static 'img/logo.png' %}" rel="icon" type="image/png" />
+    <title>Braunschweiger Kanumarathon</title>
+    <script src="{% static 'script/global.js' %}"></script>
+    {% block head %}{% endblock %}
+</head>
+<body>
+<div id="top">
+	<h1>Braunschweiger Kanumarathon</h1>
+</div>
+<nav class="noselect">
+	<ul>
+		<li>
+			<a href="{% url 'index' %}">Startseite</a>
+		</li>
+		<li>
+			<a>&Uuml;ber das Rennen</a>
+			<ul class="sub" id="subabout">
+					<li><a href="{% url 'info' %}">Informationen</a></li>
+					<li><a href="{% url 'track' %}">Die Strecke</a></li>
+			</ul>
+		</li>
+		<li>
+			<a>Multimedia</a>
+			<ul class="sub" id="submedia">
+				<li><a href="{% url 'media' %}">Bilder/Videos</a></li>
+				<li><a href="https://www.facebook.com/braunschweigerkanumarathon" target="_blank">Facebook</a></li>
+			</ul>
+		</li>
+		<li>
+			<a href="{% url 'results' %}">Ergebnisse</a>
+		</li>
+		<li>
+			<a>Anmeldung</a>
+			<ul class="sub" id="subentry">
+				<li><a href="{% url 'entry_howto' %}">Anleitung</a></li>
+				<li><a href="{% url 'entry_new' %}">Neu</a></li>
+				<li><a href="{% url 'entry_index' %}">Meldungen verwalten</a></li>
+				<li><a href="{% url 'entry_list' %}">Meldeliste</a></li>
+			</ul>
+		</li>
+		<li>
+			<a href="/contact">Kontakt</a>
+		</li>
+		<li>
+            {% if user.is_authenticated %}
+                <a href="{% url 'account_manage' %}">{{ user.username }}</a>
+            {% else %}
+                <a href="{% url 'account_login' %}">Login</a>
+            {% endif %}
+		</li>
+	</ul>
+</nav>
+<div id="messages">
+    {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+</div>
+<div id="header"></div>
+<div id="content">
+{% block content %}{% endblock %}
+</div>
+<div id="footer">
+	<ul id="sponsor">
+		<li id="veranstalter">
+			<h3>Veranstalter</h3>
+			<a href="http://www.lkv-nds.de/index.php/bezirke/braunschweig">
+				<img src="{% static '/img/veranstalter.png' %}" height="75" />
+			</a>
+			<p>Bezirksfachverband Kanu<br />Braunschweig</p>
+		</li>
+		<li id="ausrichter">
+			<h3>Ausrichter</h3>
+			<ul>
+				<li>
+					<a href="http://www.psv-braunschweig.de/kanu/">
+						<img src="{% static '/img/psv_logo.png' %}" height="75" />
+					</a>
+					<p>Polizei SV Braunschweig<br />Kanuabteilung</p>
+				</li>
+				<li>
+					<a href="http://www.braunschweiger-kc.de/">
+						<img src="{% static '/img/BKC_logo.png' %}" height="75" />
+					</a>
+					<p>Braunschweiger Kanu Club</p>
+				</li>
+			</ul>
+		</li>
+		<li id="unterstuetzung">
+			<h3>mit freundlicher Unterstützung</h3>
+			<a href="http://www.rk-normannia.de/">
+				<img src="{% static '/img/rkn_logo.jpg' %}" />
+			</a>
+			<p>Ruder-Klub Normannia</p>
+		</li>
+	</ul>
+</div>
+</body>
+</html>

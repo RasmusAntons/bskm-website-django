@@ -1,0 +1,11 @@
+/.idea/
+__pycache__/
+/.venv/
+.env
+/data/
+/static/
+/media/
+/yarn/
+/db.sqlite3
+/compose.override.yml
+/legacy-db-dump.sql

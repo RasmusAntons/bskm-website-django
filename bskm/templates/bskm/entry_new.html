@@ -1,0 +1,18 @@
+{% extends 'bskm/base.html' %}{% load static %}
+
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/form.css' %}">
+{% endblock %}
+
+{% block content %}
+    <h3>Neue Meldung</h3>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="submit" value="Absenden" />
+    </form>
+    (*) Nur bei 2 Fahrern ausfüllen
+    <p>
+        Durch betätigen der Schaltfläche „Absenden“ gebe ich mein Einverständnis zur Aufnahme meiner Daten in die Startliste, die auf bs-km.de veröffentlicht wird.
+    </p>
+{% endblock %}
