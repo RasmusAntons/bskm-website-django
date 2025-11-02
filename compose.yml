@@ -1,6 +1,7 @@
 services:
   nginx:
     image: nginx:1.29-alpine
+    restart: always
     ports:
       - "${HOST_PORT:-8000}:80"
     volumes:
@@ -11,8 +12,10 @@ services:
       - django
   django:
     build: .
+    restart: always
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     env_file:
       - .env
     volumes:
@@ -20,11 +23,18 @@ services:
       - ./media:/app/media
   postgres:
     image: postgres:17
+    restart: always
     environment:
       POSTGRES_DB: "${POSTGRES_DB:-bskm}"
       POSTGRES_USER: "${POSTGRES_USER:-bskm}"
       POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-bskm}"
     volumes:
       - ./data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bskm}"]
+      interval: 5s
+      timeout: 2s
+      retries: 30
   redis:
     image: redis:8-alpine
+    restart: always
