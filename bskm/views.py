@@ -30,8 +30,8 @@ def track(request):
     return render(request, 'bskm/track.html')
 
 
-def media(request):
-    return render(request, 'bskm/media.html')
+def multimedia(request):
+    return render(request, 'bskm/multimedia.html')
 
 
 def results(request):
