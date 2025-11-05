@@ -6,6 +6,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.shortcuts import render, redirect
 from markdownx.utils import markdownify
+from django.contrib import messages
 
 from bskm.models import Post, BSKMConfiguration, ResultsList, Entry
 from bskm.forms import EntryForm, EntryDeleteForm
@@ -72,6 +73,8 @@ def entry_edit(request, entry_id):
     if BSKMConfiguration.get_solo().registration_closed:
         return render(request, 'bskm/registration_closed.html', context={'page_title': 'Meldung Ändern'})
     entry = Entry.objects.get(event_number=BSKMConfiguration.get_solo().event_number, pk=entry_id)
+    if entry.owner != request.user:
+        return redirect('entry_index')
     if request.method == 'POST':
         form = EntryForm(request.POST, instance=entry)
         if form.is_valid():
@@ -87,7 +90,13 @@ def entry_delete(request, entry_id):
     if BSKMConfiguration.get_solo().registration_closed:
         return render(request, 'bskm/registration_closed.html', context={'page_title': 'Meldung Löschen'})
     entry = Entry.objects.get(event_number=BSKMConfiguration.get_solo().event_number, pk=entry_id)
-    form = EntryDeleteForm(instance=entry)
+    if entry.owner != request.user:
+        return redirect('entry_index')
+    if request.method == 'POST':
+        entry.delete()
+        return redirect('entry_index')
+    else:
+        form = EntryDeleteForm(instance=entry)
     return render(request, 'bskm/entry_delete.html', context={'form': form})
 
 

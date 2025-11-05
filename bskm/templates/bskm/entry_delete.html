@@ -8,7 +8,7 @@
     <h3>Meldung L&ouml;schen</h3>
     <form method="POST">
         {% csrf_token %}
-        {{ form }}
+        {{ form.as_p }}
         <input type="submit" value="L&ouml;schen" />
     </form>
     (*) Nur bei 2 Fahrern ausfüllen
