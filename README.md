@@ -17,6 +17,7 @@ EMAIL_PORT=465
 EMAIL_USE_SSL=true
 EMAIL_HOST_USER=info
 EMAIL_HOST_PASSWORD=secret
+DEFAULT_FROM_EMAIL=info@example.com
 ```
 
 ## Development
