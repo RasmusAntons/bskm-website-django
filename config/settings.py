@@ -107,7 +107,8 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 ACCOUNT_LOGIN_METHODS = ['email', 'username']
-ACCOUIT_SITNUP_FIELDS = ['email*', 'username*', 'password1*', 'password2*']
+ACCOUNT_SIGNUP_FIELDS = ['email*', 'username*', 'password1*', 'password2*']
+ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
 ACCOUNT_SESSION_REMEMBER = True
 ACCOUNT_CHANGE_EMAIL = True
 LOGIN_REDIRECT_URL = "/"
