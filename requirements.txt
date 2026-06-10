@@ -1,7 +1,8 @@
-Django==5.2.7
-psycopg[binary]==3.2.12
-gunicorn==23.0.0
-django-solo==2.4.0
-django-markdownx==4.0.9
-django-allauth==65.13.0
-redis==7.0.1
+Django==6.0.6
+psycopg[binary]==3.3.4
+gunicorn==26.0.0
+django-solo==2.5.1
+django-markdownx==4.0.11
+django-allauth==65.18.0
+redis==8.0.0
+django-simple-captcha==0.6.3

@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "solo",
+    "captcha",
     "markdownx",
     "bskm",
 ]
@@ -42,6 +43,11 @@ AUTHENTICATION_BACKENDS = [
     'bskm.auth_backends.LegacyPasswordMigration',
     'allauth.account.auth_backends.AuthenticationBackend',
 ]
+
+ACCOUNT_FORMS = {
+    'signup': 'bskm.forms.CaptchaSignupForm',
+    'reset_password': 'bskm.forms.CaptchaResetPasswordForm',
+}
 
 ROOT_URLCONF = "config.urls"
 

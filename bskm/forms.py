@@ -1,6 +1,8 @@
+from allauth.account.forms import SignupForm, ResetPasswordForm
 from django import forms
 from bskm.models import Entry
 from django.utils.translation import gettext
+from captcha.fields import CaptchaField, CaptchaTextInput
 
 
 class EntryForm(forms.ModelForm):
@@ -42,3 +44,13 @@ class EntryDeleteForm(forms.ModelForm):
             'last_name_2': forms.TextInput(attrs={'disabled': 'disabled'}),
             'year_of_birth_2': forms.TextInput(attrs={'disabled': 'disabled'}),
         }
+
+
+class CaptchaSignupForm(SignupForm):
+    captcha = CaptchaField(widget=CaptchaTextInput(attrs={'placeholder': 'Captcha'}))
+    field_order = ['email', 'username', 'password1', 'password2', 'captcha']
+
+
+class CaptchaResetPasswordForm(ResetPasswordForm):
+    captcha = CaptchaField(widget=CaptchaTextInput(attrs={'placeholder': 'Captcha'}))
+    field_order = ['email', 'captcha']
